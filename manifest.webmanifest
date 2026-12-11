@@ -1,0 +1,17 @@
+{
+  "name": "حروفي · My Arabic Letters",
+  "short_name": "حروفي",
+  "description": "Grade 1 Arabic alphabet: learn, listen, read, speed quiz and record. Works offline.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#CDEBF5",
+  "theme_color": "#1268B5",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

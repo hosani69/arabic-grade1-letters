@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>حروفي · My Arabic Letters</title>
+<meta name="description" content="Grade 1 Arabic alphabet: learn, listen, read, speed quiz and record. Works offline.">
+<meta name="theme-color" content="#1268B5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="حروفي">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="splash" class="splash" role="status">
+  <img src="assets/logo-640.png" alt="Frog logo" class="splash-logo">
+  <h1 class="splash-name"><span lang="ar">حُرُوفِي</span> · My Arabic Letters</h1>
+  <p class="splash-tag" data-t="tagline"></p>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="copyright" data-t="copyright"></p>
+</div>
+
+<div class="app" id="app" hidden>
+  <nav class="rail" id="rail" aria-label="Main">
+    <img src="assets/logo-160.png" alt="" class="rail-logo">
+    <button data-go="home"><span class="ic">🏠</span><span data-t="nav_home"></span></button>
+    <button data-go="letters"><span class="ic ar">أ ب</span><span data-t="nav_letters"></span></button>
+    <button data-go="listen"><span class="ic">👂</span><span data-t="nav_listen"></span></button>
+    <button data-go="read"><span class="ic">📖</span><span data-t="nav_read"></span></button>
+    <button data-go="quiz"><span class="ic">⚡</span><span data-t="nav_quiz"></span></button>
+    <button data-go="record"><span class="ic">🎤</span><span data-t="nav_record"></span></button>
+    <button data-go="settings"><span class="ic">⚙️</span><span data-t="nav_settings"></span></button>
+  </nav>
+  <main id="view" class="view" tabindex="-1"></main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
