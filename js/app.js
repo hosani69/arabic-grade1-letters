@@ -4,6 +4,7 @@ import * as A from './audio.js';
 import { idbGet, idbSet, idbDel, idbKeys, idbClear } from './store.js';
 
 const VERSION = '1.0.0';
+const IN_APK = /HuroufiApp/.test(navigator.userAgent); // Android app: files are already inside the APK
 const ZWJ = '‍';
 const WORDS = allWords();
 const WORD_BY_AR = new Map(WORDS.map((w) => [w.ar, w]));
@@ -384,6 +385,7 @@ async function settings() {
     if (e.target.closest('[data-act="reset"]')) { ['learned', 'heard', 'best'].forEach((k) => localStorage.removeItem(k)); await idbClear('mine').catch(() => {}); toast(t('reset_done')); }
   };
   const off = $('#off');
+  if (IN_APK) { off.textContent = t('offline_ok'); return; }
   if (!('serviceWorker' in navigator) || !isSecureContext) { off.textContent = t('offline_no'); return; }
   const names = await caches.keys().catch(() => []);
   off.textContent = names.some((n) => n.startsWith('huroufi-')) && navigator.serviceWorker.controller ? t('offline_ok') : t('offline_wait');
@@ -391,7 +393,7 @@ async function settings() {
 
 /* ---------- boot ---------- */
 applyTheme(); applyLang();
-if ('serviceWorker' in navigator && isSecureContext) {
+if (!IN_APK && 'serviceWorker' in navigator && isSecureContext) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
   navigator.serviceWorker.addEventListener('message', (e) => { if (e.data === 'cached' && location.hash.startsWith('#settings')) settings(); });
 }

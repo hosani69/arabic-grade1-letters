@@ -1,5 +1,5 @@
 // Offline-first service worker. The asset list and version are filled in by tools/build-sw.mjs.
-const VERSION = 'e99281609a';
+const VERSION = 'a21d1c000c';
 const CACHE = 'huroufi-' + VERSION;
 const ASSETS = [
  "./",

@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.ali.huroufi'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.ali.huroufi'
+        minSdk 24
+        targetSdk 34
+        versionCode (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+        versionName '1.0.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
+    }
+    // Fixed signing key kept in the repo so each new APK installs over the previous one.
+    signingConfigs {
+        debug { storeFile file('huroufi.keystore'); storePassword 'android'; keyAlias 'huroufi'; keyPassword 'android' }
+    }
+    buildTypes { debug { signingConfig signingConfigs.debug } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    androidResources { noCompress 'mp3', 'woff2' }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.11.0' }

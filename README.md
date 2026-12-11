@@ -22,3 +22,6 @@ Everything (code, fonts, audio, music, logo) is in this repository; nothing load
 Speech clips were generated offline with eSpeak NG (Arabic) by `tools/gen_audio.py`. Quiz music and sound effects were synthesised by `tools/gen_music.py` (royalty-free, made for this app). After changing any file run `node tools/build-sw.mjs` to refresh the offline cache list.
 
 Fonts: Tajawal and Nunito (SIL Open Font License, see `assets/fonts`).
+
+## Android APK
+Every push to `main` builds `huroufi.apk` with GitHub Actions (`.github/workflows/android.yml`) and attaches it to the **latest** release. The APK holds the whole app inside it (no internet needed). It is signed with `android/app/huroufi.keystore` so new builds install over old ones.
